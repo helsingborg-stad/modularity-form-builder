@@ -16,7 +16,6 @@ class Form extends \Modularity\Module
     public $cacheTtl = 0;
     public $hideTitle = false;
     public $isDeprecated = false;
-    public $isBlockCompatible = false;
 
     /**
      * Available "magic" methods for modules:
@@ -44,7 +43,7 @@ class Form extends \Modularity\Module
      */
     public function data(): array
     {
-        $data = get_fields($this->ID);
+        $data = $this->getFields();
 
         $data['submissionResult'] = isset($_GET['form']) ? wp_kses($_GET['form'], []) : false;
 
@@ -96,6 +95,7 @@ class Form extends \Modularity\Module
         ];
 
         $fieldNames = [];
+        $data['form_fields'] = is_array($data['form_fields'] ?? null) ? $data['form_fields'] : [];
         foreach ($data['form_fields'] as $key => &$field) {
             $field['name'] = isset($field['label']) ? 'id-' . $key . '-' . sanitize_title($field['label']) : '';
 
